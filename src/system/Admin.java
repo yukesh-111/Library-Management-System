@@ -11,33 +11,32 @@ public class Admin {
 
 
     AddBook addBook = new AddBook();
-    //Mains main = new Mains();
+
 
     public void verification() {
-        System.out.println("Enter password to access book inventory.");
 
-        int passkey = sc.nextInt();
-        sc.nextLine();
-        if (pass != passkey) {
-            System.out.println("You entered wrong password. Try again.");
-            count++;
+        while (count < 3) {
+            System.out.println("Enter password to access book inventory.");
 
-
-            while (count < 3) {
-                verification();
-            }
-            System.exit(0);
-        }
-        else {
-            addBook.BookInventory();
+            int passkey = sc.nextInt();
+            sc.nextLine();
+            if (pass != passkey) {
+                System.out.println("You entered wrong password. Try again.");
+                count++;
 
 
 
-            while (addBook.addMore){
+            } else {
                 addBook.BookInventory();
+
+
+                while (addBook.addMore) {
+                    addBook.BookInventory();
+                }
+                count = 3;
             }
 
         }
-        System.out.println("You entered false.");
     }
 }
+
