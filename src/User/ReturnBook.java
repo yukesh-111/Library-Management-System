@@ -7,7 +7,9 @@ public class ReturnBook {
     static AddBook addBook = new AddBook();
     private String bName;
     private int bookNums;
-    public void returnBook(){
+
+
+    void returnBook(){
         String author;
         System.out.println("Enter the book name:");
         bName = sc.nextLine();
@@ -24,7 +26,7 @@ public class ReturnBook {
             author = sc.nextLine();
             try {
                 addBook.mp.put(bName,author);
-               // addBook.bNum.put(this.bName,((AddBook.bNum.get(this.bName))+bookNums));
+                // addBook.bNum.put(this.bName,((AddBook.bNum.get(this.bName))+bookNums));
                 addBook.bNum.put(this.bName,bookNums);
             }
             catch (Exception e){
@@ -41,6 +43,34 @@ public class ReturnBook {
             System.out.println(i + "         " + ((AddBook.bNum.get(i))));
         }
     }
+    public void verification(){
+//        System.out.println("Enter your name: ");
+//        String name = sc.nextLine();
+        System.out.println("Enter your Roll No.: ");
+        int roll = sc.nextInt();
+        sc.nextLine();
+//        System.out.println("Enter no. of books wants to return:");
+//        int bookNum = sc.nextInt();
+//        sc.nextLine();
+
+        if(Borrow.mpLog.containsKey(roll) && Borrow.mpLogBookName.containsKey(bName)){
+            if(Borrow.mpLogBook.get(roll)==bookNums){
+                returnBook();
+            } else if (Borrow.mpLogBook.get(roll)>=bookNums) {
+                System.out.println("You took " + Borrow.mpLogBook.get(roll) + " book and returning only " + bookNums);
+                System.out.println("When do you return " + (Borrow.mpLogBook.get(roll)-bookNums) + " Books?");
+                sc.nextLine();
+                Borrow.mpLogBook.put(roll,(Borrow.mpLogBook.get(roll)-bookNums));
+                System.out.println("The remaining is given below: ");
+                for (String i : Borrow.mpLogBookName.keySet()) {
+                    System.out.println(i + "            " + Borrow.mpLogBookName.get(i));
+                }
+            }
+        }else {
+            System.out.println("You haven't taken any Books. Recheck your roll no. and come again.");
+        }
+    }
+
 }
 class MyException extends Exception{
     public MyException(String e){

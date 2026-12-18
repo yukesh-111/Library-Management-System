@@ -16,15 +16,17 @@ public class Mains {
 
         System.out.println("Welcome to Library Management System.");
 
-        while (true){
-            run();
+        try {
+            while (true){
+                run();
 
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
 
-       // AddBook addBook;
 
-//
-        //}
+
 
     }
 
@@ -52,7 +54,7 @@ public class Mains {
                 break;
             }
             case 3: {
-                returnBook.returnBook();
+                returnBook.verification();
                 break;
             }
             case 4: {
@@ -60,6 +62,7 @@ public class Mains {
             }
             default:
                 System.out.println("Invalid Input.");
+                break;
         }
     }
 }

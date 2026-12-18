@@ -18,7 +18,10 @@ public  class Borrow {
 
     Scanner sc = new Scanner(System.in);
 
-    //Map<Integer,String> mpLog = new HashMap<>();
+   static Map<Integer,String> mpLog = new HashMap<>();
+   static Map<Integer,Integer>  mpLogBook  = new HashMap<>();
+   static Map<String,Integer> mpLogBookName = new HashMap<>();
+
 
    public void verification(){
        System.out.println("Enter your name and Roll.No.");
@@ -37,6 +40,7 @@ public  class Borrow {
         verification();
             }
        sc.nextLine();
+       mpLog.put(roll,name);
        //mpLog.put(roll,name);
        takeBook();
     }
@@ -64,11 +68,23 @@ public  class Borrow {
         }
         sc.nextLine();
 
+        if(mpLogBook.containsKey(roll)){
+            System.out.println("You already took some books.\n Wants to take again?");
+            boolean takeBook = sc.nextBoolean();
+            if(takeBook){
+                mpLogBookName.put(BName,BNum);
+                //mpLogBook.put(roll,BNum);
+            }
+        }else{
+            System.out.println("You are new at this list.");
+            mpLogBook.put(roll,BNum);
+            mpLogBookName.put(BName,BNum);
+        }
+
         if(AddBook.mp.containsKey(BName) ){
                 if( (AddBook.bNum.get(this.BName))>=BNum) {
-                    //addBook.bNum.put(this.addBook.bName, (this.addBook.bookNum - BNum));
                     AddBook.bNum.put(this.BName, ((AddBook.bNum.get(this.BName))-BNum));
-
+                        author = AddBook.mp.get(BName);
 
 
                     System.out.println("You took these Books:");
@@ -79,8 +95,8 @@ public  class Borrow {
                     }
                     // System.out.println("The remaining is: " + addBook.mp.keySet());
                     if ((AddBook.bNum.get(this.BName)) == 0) {
-                        AddBook.bNum.remove(BName);
-                        AddBook.mp.remove(BName);
+                        AddBook.bNum.put(BName,0);
+
                     }
                 }
                 else {
